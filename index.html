@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetQuest — Lộ Trình CCNA & CCNP 60 Ngày</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1>NetQuest</h1>
+          <span class="brand-sub">CCNA & CCNP 60-Day Arena</span>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <div class="player-top">
+          <span class="rank-badge" id="playerRank">Trainee</span>
+          <span class="streak-pill" id="streakPill">🔥 0 ngày</span>
+        </div>
+        <div class="xp-row">
+          <span id="xpLabel">0 XP</span>
+          <span id="levelLabel">Lv. 1</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="xpProgress" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="track-switcher">
+        <label for="trackSelect">Chế độ mục tiêu 2 tháng:</label>
+        <select id="trackSelect">
+          <option value="ccna">CCNA 200-301 (Vững chắc 60 ngày)</option>
+          <option value="ccna_ccnp">CCNA + CCNP ENCOR (Tăng tốc 60 ngày)</option>
+        </select>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="roadmap">
+          <span>🗺️</span> Lộ trình 60 ngày
+        </button>
+        <button class="nav-btn" data-tab="subnet">
+          <span>🔢</span> Đấu trường Subnetting
+        </button>
+        <button class="nav-btn" data-tab="cli">
+          <span>💻</span> Giả lập Cisco CLI
+        </button>
+        <button class="nav-btn" data-tab="flashcards">
+          <span>🃏</span> Flashcards Ghi nhớ
+        </button>
+        <button class="nav-btn" data-tab="boss">
+          <span>🐉</span> Đấu Boss Kiểm tra
+        </button>
+        <button class="nav-btn" data-tab="lectures">
+          <span>🎬</span> Bài giảng Video 80/20
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="resetProgressBtn" class="btn-ghost-sm">↺ Đặt lại tiến độ</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Tab 1: Roadmap -->
+      <section id="tab-roadmap" class="tab-panel active">
+        <header class="panel-header">
+          <div>
+            <h2>Lộ Trình Chinh Phục 60 Ngày</h2>
+            <p class="subtitle" id="roadmapSubtitle">Hoàn thành từng nhiệm vụ nhỏ mỗi ngày để giữ chuỗi streak và mở khóa cấp bậc.</p>
+          </div>
+          <div class="stat-pills">
+            <div class="stat-box">
+              <span class="stat-num" id="completedDaysCount">0/60</span>
+              <span class="stat-lbl">Ngày hoàn thành</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="completionPct">0%</span>
+              <span class="stat-lbl">Tiến độ</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="reality-banner" id="realityBanner">
+          💡 <strong>Mẹo tốt nghiệp đúng hạn:</strong> Mỗi ngày chỉ cần <strong>1 bài Roadmap + 5 phút Subnetting + 2 bài CLI</strong> (~45–60 phút/ngày) là đủ hoàn thành CCNA trong 60 ngày. Nếu học cả CCNP, hãy dành 2–3 giờ/ngày.
+        </div>
+
+        <div class="week-filter" id="weekFilter"></div>
+        <div class="roadmap-grid" id="roadmapGrid"></div>
+      </section>
+
+      <!-- Tab 2: Subnetting Arena -->
+      <section id="tab-subnet" class="tab-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Đấu Trường Subnetting Siêu Tốc</h2>
+            <p class="subtitle">Luyện phản xạ chia mạng IPv4 trong vài giây — kỹ năng sống còn khi thi CCNA/CCNP.</p>
+          </div>
+          <div class="stat-pills">
+            <div class="stat-box">
+              <span class="stat-num" id="subnetScore">0</span>
+              <span class="stat-lbl">Điểm Arena</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="subnetCombo">x1</span>
+              <span class="stat-lbl">Combo</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="subnetTimer">--</span>
+              <span class="stat-lbl">Thời gian</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="arena-controls">
+          <button class="btn-primary" id="startBlitzBtn">⚡ Chế độ Blitz (60 giây)</button>
+          <button class="btn-secondary" id="newSubnetBtn">🎯 Luyện tự do (Không bấm giờ)</button>
+        </div>
+
+        <div class="card subnet-card">
+          <div class="question-prompt">
+            <span class="tag" id="subnetLevelTag">IPv4 CIDR</span>
+            <h3 id="subnetQuestionText">Nhấn "Luyện tự do" hoặc "Chế độ Blitz" để bắt đầu!</h3>
+          </div>
+
+          <div class="subnet-form" id="subnetForm">
+            <div class="input-group">
+              <label for="ansNetwork">Network ID</label>
+              <input type="text" id="ansNetwork" placeholder="VD: 192.168.1.0" autocomplete="off" />
+            </div>
+            <div class="input-group">
+              <label for="ansBroadcast">Broadcast IP</label>
+              <input type="text" id="ansBroadcast" placeholder="VD: 192.168.1.63" autocomplete="off" />
+            </div>
+            <div class="input-group">
+              <label for="ansHosts">Số Host khả dụng</label>
+              <input type="number" id="ansHosts" placeholder="VD: 62" autocomplete="off" />
+            </div>
+            <button class="btn-primary" id="checkSubnetBtn">Kiểm tra (+25 XP)</button>
+          </div>
+
+          <div class="feedback-box hidden" id="subnetFeedback"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Cisco IOS CLI Simulator -->
+      <section id="tab-cli" class="tab-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Giả Lập Cisco IOS CLI</h2>
+            <p class="subtitle">Gõ lệnh thực tế như trên Router/Switch thật để nhớ cú pháp tự nhiên không cần học vẹt.</p>
+          </div>
+          <div class="stat-pills">
+            <div class="stat-box">
+              <span class="stat-num" id="cliSolvedCount">0</span>
+              <span class="stat-lbl">Lab đã giải</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="cli-layout">
+          <div class="cli-scenarios card">
+            <h3>Danh sách nhiệm vụ Lab</h3>
+            <div id="cliMissionList" class="mission-list"></div>
+          </div>
+
+          <div class="cli-workspace card">
+            <div class="mission-brief" id="cliMissionBrief">
+              <span class="tag" id="cliTag">CCNA</span>
+              <h3 id="cliTitle">Chọn một nhiệm vụ bên trái</h3>
+              <p id="cliDesc"></p>
+              <div class="cli-actions-row">
+                <button class="btn-ghost-sm" id="cliHintBtn">💡 Xem gợi ý</button>
+                <button class="btn-ghost-sm" id="cliResetBtn">↺ Làm lại lab này</button>
+              </div>
+              <div class="hint-box hidden" id="cliHintBox"></div>
+            </div>
+
+            <div class="terminal-window" id="terminalWindow">
+              <div class="terminal-output" id="terminalOutput">
+                <div class="term-line info">Cisco IOS Software Simulator v1.0 — NetQuest Lab</div>
+                <div class="term-line info">Gõ '?' để xem lệnh hỗ trợ ở mode hiện tại.</div>
+              </div>
+              <div class="terminal-input-row">
+                <span class="term-prompt" id="termPrompt">Router&gt;</span>
+                <input type="text" id="termInput" placeholder="Nhập lệnh Cisco IOS rồi nhấn Enter..." autocomplete="off" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Flashcards -->
+      <section id="tab-flashcards" class="tab-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Flashcards Ghi Nhớ Chủ Động</h2>
+            <p class="subtitle">Ôn tập nhanh Port, Administrative Distance, OSPF, STP, BGP theo phương pháp Spaced Repetition.</p>
+          </div>
+          <div class="stat-pills">
+            <div class="stat-box">
+              <span class="stat-num" id="fcRemaining">0</span>
+              <span class="stat-lbl">Thẻ cần ôn</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="fc-filter-row">
+          <button class="chip active" data-fc="all">Tất cả</button>
+          <button class="chip" data-fc="CCNA">CCNA Core</button>
+          <button class="chip" data-fc="CCNP">CCNP ENCOR</button>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardEl">
+            <div class="fc-face fc-front">
+              <span class="tag" id="fcCategory">CCNA</span>
+              <h3 id="fcFrontText">Đang tải...</h3>
+              <span class="fc-hint">Nhấn vào thẻ để lật xem đáp án</span>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="tag">Đáp án</span>
+              <p id="fcBackText"></p>
+              <code id="fcExtraCode" class="hidden"></code>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-rating-row" id="fcRatingRow">
+          <button class="btn-rate hard" data-rate="hard">😓 Khó (Ôn lại sớm)</button>
+          <button class="btn-rate good" data-rate="good">🙂 Nhớ được (+15 XP)</button>
+          <button class="btn-rate easy" data-rate="easy">🚀 Quá dễ (+20 XP)</button>
+        </div>
+      </section>
+
+      <!-- Tab 5: Boss Battle Quiz -->
+      <section id="tab-boss" class="tab-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Đấu Boss Kiểm Tra Kiến Thức</h2>
+            <p class="subtitle">Trả lời đúng để gây sát thương lên Boss chứng chỉ. Sai sẽ mất máu!</p>
+          </div>
+          <button class="btn-primary" id="restartBossBtn">⚔️ Bắt đầu trận mới</button>
+        </header>
+
+        <div class="boss-arena card">
+          <div class="hp-bars">
+            <div class="hp-entity">
+              <div class="hp-label"><span>🧑‍💻 Bạn</span><span id="playerHpText">100/100</span></div>
+              <div class="hp-track"><div class="hp-fill player" id="playerHpBar" style="width:100%"></div></div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="hp-entity">
+              <div class="hp-label"><span>🐉 Exam Boss</span><span id="bossHpText">100/100</span></div>
+              <div class="hp-track"><div class="hp-fill boss" id="bossHpBar" style="width:100%"></div></div>
+            </div>
+          </div>
+
+          <div class="boss-question-box">
+            <span class="tag" id="bossQTag">CCNA</span>
+            <h3 id="bossQText">Nhấn "Bắt đầu trận mới" để khiêu chiến!</h3>
+            <div class="boss-options" id="bossOptions"></div>
+            <div class="feedback-box hidden" id="bossFeedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 6: 80/20 Video Lecture Player -->
+      <section id="tab-lectures" class="tab-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Bài Giảng Video 80/20 (Slide + Giọng Đọc Tự Động)</h2>
+            <p class="subtitle">Tóm tắt 20% kiến thức cốt lõi giải quyết 80% đề thi CCNA & CCNP, tự động thuyết minh từng slide.</p>
+          </div>
+          <div class="stat-pills">
+            <div class="stat-box">
+              <span class="stat-num" id="lecCompletedCount">0/8</span>
+              <span class="stat-lbl">Module đã xem</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="lecture-layout">
+          <div class="card lecture-list-card">
+            <h3>8 Module Trọng Tâm</h3>
+            <div id="lectureModuleList" class="mission-list"></div>
+          </div>
+
+          <div class="card lecture-player-card">
+            <div class="lec-top-meta">
+              <span class="tag" id="lecTag">CCNA 80/20</span>
+              <span class="lec-slide-counter" id="lecSlideCounter">Slide 1 / 2</span>
+            </div>
+            <h3 id="lecTitle">Chọn một bài giảng</h3>
+            <p class="subtitle" id="lecSummary"></p>
+
+            <div class="slide-stage">
+              <div class="slide-heading" id="slideHeading"></div>
+              <ul class="slide-bullets" id="slideBullets"></ul>
+              <div class="slide-diagram" id="slideDiagram"></div>
+            </div>
+
+            <div class="subtitle-box">
+              <span class="sub-badge">🎙️ Thuyết minh:</span>
+              <p id="slideNarration"></p>
+            </div>
+
+            <div class="progress-track lec-progress">
+              <div class="progress-fill" id="lecProgressFill" style="width: 50%"></div>
+            </div>
+
+            <div class="player-controls">
+              <div class="ctrl-left">
+                <button class="btn-secondary" id="lecPrevBtn">⏮ Trước</button>
+                <button class="btn-primary" id="lecPlayBtn">▶ Phát bài giảng</button>
+                <button class="btn-secondary" id="lecNextBtn">Tiếp ⏭</button>
+              </div>
+              <div class="ctrl-right">
+                <label for="lecSpeedSelect">Tốc độ:</label>
+                <select id="lecSpeedSelect" class="speed-select">
+                  <option value="0.9">0.9x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.25">1.25x</option>
+                  <option value="1.5">1.5x</option>
+                </select>
+                <button class="btn-secondary" id="lecCompleteBtn">✓ Hoàn thành (+35 XP)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="lectures.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
